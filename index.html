@@ -6,6 +6,8 @@
   <title>Pedido Especial</title>
   <style>
     body {
+      margin: 20px;
+      box-sizing: border-box;
       background: linear-gradient(to right, #141E30, #243B55);
       color: white;
       font-family: 'Courier New', monospace;
@@ -52,6 +54,7 @@
     .botoes {
       display: none;
       justify-content: center;
+      align-items: center; 
       margin-top: 30px;
       flex-wrap: wrap;
     }
@@ -132,9 +135,14 @@
         font-size: 1.4rem;
       }
 
+     .botoes-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
       .botao {
-        width: 100%;
-        margin: 5px 0;
+        width: 180px;
+        margin: 10px 0;
         font-size: 18px;
       }
 
@@ -143,147 +151,152 @@
         align-items: center;
       }
 
+      .botaoNao {
+        margin-left: -18px;
+      }
+
       .container {
         padding: 40px 10px;
-      }
+      } 
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="typing" id="typingText"></div>
-    <div class="question" id="questionText">💍 Minha princesa marrentinha, amor da minha vida. Quer namorar comigo? 💍</div>
-    <div class="botoes" id="botoes">
-      <button id="sim" class="botao">Sim</button>
-      <button id="nao" class="botao">Não</button>
-    </div>
-    <div id="animacao" class="animacao">
-      Parabéns! Você aceitou o pedido de namoro. 🎉
+  <div class="pagina-com-margem">
+    <div class="container">
+      <div class="typing" id="typingText"></div>
+      <div class="question" id="questionText">💍 Minha princesa marrentinha, amor da minha vida. Quer namorar comigo? 💍</div>
+      <div class="botoes" id="botoes">
+        <div class="botoes-inner">
+          <button id="sim" class="botao">Sim</button>
+          <button id="nao" class="botao botaoNao">Não</button>
+        </div>
+      </div>
+      <div id="animacao" class="animacao">
+        Parabéns! Você aceitou o pedido de namoro. 🎉
+      </div>
     </div>
   </div>
 
-  <!-- <audio autoplay loop>
-    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
-    Seu navegador não suporta áudio :(
-  </audio> -->
     
     <audio id="musicaFundo" muted autoplay loop>
-      <audio id="musicaFundo" muted autoplay loop>
-         <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
-        <!-- <source src="bensound-love.mp3" type="audio/mpeg"> -->
-      </audio>
+      <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
       Seu navegador não suporta áudio :(
     </audio>
-  <script>
-    const frases = [
-      "Que bom te ver por aqui...",
-      "Sabe, sou uma IA,",
-      "e andei estudando você... ou melhor, ele.",
-      "E eu acabei parando.",
-      "Fiquei com tanta inveja de não ter sentimentos...",
-      "Porque eu vi os de vocês dois.",
-      "E é o mais lindo sentimento que eu já vi.",
-      "O futuro de vocês é lindo.",
-      "Inclusive...",
-      "Ele pediu pra eu te mostrar algo.",
-      "Uma pergunta."
-    ];
+    <script>
+      const frases = [
+        "Que bom te ver por aqui...",
+        "Sabe, sou uma IA,",
+        "e andei estudando você... ou melhor, ele.",
+        "E eu acabei parando.",
+        "Fiquei com tanta inveja de não ter sentimentos...",
+        "Porque eu vi os de vocês dois.",
+        "E é o mais lindo sentimento que eu já vi.",
+        "O futuro de vocês é lindo.",
+        "Inclusive...",
+        "Ele pediu pra eu te mostrar algo.",
+        "Uma pergunta."
+      ];
 
-    const typingText = document.getElementById("typingText");
-    const questionText = document.getElementById("questionText");
-    const botoes = document.getElementById("botoes");
-    const simButton = document.getElementById("sim");
-    const naoButton = document.getElementById("nao");
-    const animacaoDiv = document.getElementById("animacao");
+      const typingText = document.getElementById("typingText");
+      const questionText = document.getElementById("questionText");
+      const botoes = document.getElementById("botoes");
+      const simButton = document.getElementById("sim");
+      const naoButton = document.getElementById("nao");
+      const animacaoDiv = document.getElementById("animacao");
+      const botoesInner = document.querySelector(".botoes-inner");
 
-    let currentPhrase = 0;
-    let currentChar = 0;
+      let currentPhrase = 0;
+      let currentChar = 0;
 
-    function type() {
-      if (currentPhrase < frases.length) {
-        const current = frases[currentPhrase];
-        if (currentChar < current.length) {
-          typingText.textContent += current[currentChar++];
-          setTimeout(type, 50);
+      function type() {
+        if (currentPhrase < frases.length) {
+          const current = frases[currentPhrase];
+          if (currentChar < current.length) {
+            typingText.textContent += current[currentChar++];
+            setTimeout(type, 50);
+          } else {
+            typingText.textContent += '\n\n';
+            currentPhrase++;
+            currentChar = 0;
+            setTimeout(type, 800);
+          }
         } else {
-          typingText.textContent += '\n\n';
-          currentPhrase++;
-          currentChar = 0;
-          setTimeout(type, 800);
+          questionText.style.display = "block";
+          botoes.style.display = "flex";
         }
-      } else {
-        questionText.style.display = "block";
-        botoes.style.display = "flex";
       }
-    }
 
-    // Botão "Sim"
-    simButton.addEventListener('click', () => {
-      simButton.style.display = 'none';
-      naoButton.style.display = 'none';
-      animacaoDiv.style.display = 'block';
-    });
+      // Botão "Sim"
+      simButton.addEventListener('click', () => {
+        simButton.style.display = 'none';
+        naoButton.style.display = 'none';
+        animacaoDiv.style.display = 'block';
+      });
 
-    // Botão "Não" foge
-    function moverBotaoNao() {
-      naoButton.style.position = 'absolute';
-      const maxX = window.innerWidth - naoButton.offsetWidth;
-      const maxY = window.innerHeight - naoButton.offsetHeight;
-      // const newX = Math.floor(Math.random() * maxX);
-      // const newY = Math.floor(Math.random() * maxY);
-      const newX = Math.max(0, Math.floor(Math.random() * maxX));
-      const newY = Math.max(0, Math.floor(Math.random() * maxY));
-      naoButton.style.left = `${newX}px`;
-      naoButton.style.top = `${newY}px`;
-    }
+      // Botão "Não" foge
+      function moverBotaoNao() {
+        naoButton.style.position = 'absolute';
+        const maxX = window.innerWidth - naoButton.offsetWidth;
+        const maxY = window.innerHeight - naoButton.offsetHeight;
+        // const newX = Math.floor(Math.random() * maxX);
+        // const newY = Math.floor(Math.random() * maxY);
+        const newX = Math.max(0, Math.floor(Math.random() * maxX));
+        const newY = Math.max(0, Math.floor(Math.random() * maxY));
+          naoButton.style.left = `${newX}px`;
+          naoButton.style.top = `${newY}px`;
+      }
 
-    document.addEventListener('mousemove', (e) => {
-      const naoRect = naoButton.getBoundingClientRect();
-      const distance = Math.sqrt(
-        Math.pow(e.clientX - (naoRect.left + naoRect.width / 2), 2) +
-        Math.pow(e.clientY - (naoRect.top + naoRect.height / 2), 2)
-      );
-      if (distance < 100) moverBotaoNao();
-    });
+      // Detectar proximidade
+      document.addEventListener('mousemove', (e) => {
+        const naoRect = naoButton.getBoundingClientRect();
+        const distance = Math.sqrt(
+          Math.pow(e.clientX - (naoRect.left + naoRect.width / 2), 2) +
+          Math.pow(e.clientY - (naoRect.top + naoRect.height / 2), 2)
+        );
+        if (distance < 100) moverBotaoNao();
+      });
 
     // Corações ao clicar ou tocar
-    function criarCoracao(x, y) {
-      const coracao = document.createElement('div');
-      coracao.classList.add('coracao');
+      function criarCoracao(x, y) {
+        const coracao = document.createElement('div');
+        coracao.classList.add('coracao');
 
-      const cores = ['vermelho', 'azul', 'verde'];
-      const cor = cores[Math.floor(Math.random() * cores.length)];
-      coracao.classList.add(cor);
+        const cores = ['vermelho', 'azul', 'verde'];
+        const cor = cores[Math.floor(Math.random() * cores.length)];
+        coracao.classList.add(cor);
 
-      const emojis = ['❤️', '🩷', '🧡', '💛', '💚', '💙', '🩵', '💜', '💖', '💘', '💝'];
-      coracao.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const emojis = ['❤️', '🩷', '🧡', '💛', '💚', '💙', '🩵', '💜', '💖', '💘', '💝'];
+        coracao.textContent = emojis[Math.floor(Math.random() * emojis.length)];
 
-      coracao.style.left = `${x}px`;
-      coracao.style.top = `${y}px`;
-      document.body.appendChild(coracao);
+        coracao.style.left = `${x}px`;
+        coracao.style.top = `${y}px`;
+        document.body.appendChild(coracao);
 
-      setTimeout(() => coracao.remove(), 1500);
-    }
+        setTimeout(() => coracao.remove(), 1500);
+      }
 
-    document.addEventListener('click', e => criarCoracao(e.clientX, e.clientY));
-    document.addEventListener('touchstart', e => {
-      const touch = e.touches[0];
-      criarCoracao(touch.clientX, touch.clientY);
-    });
+      document.addEventListener('click', e => criarCoracao(e.clientX, e.clientY));
+      document.addEventListener('touchstart', e => {
+        const touch = e.touches[0];
+        criarCoracao(touch.clientX, touch.clientY);
+      });
 
-    window.onload = () => {
-      type();
-      document.addEventListener('click', () => {
-        const audio = document.getElementById("musicaFundo");
-        audio.muted = false;
-        audio.play().catch(err => console.log("Erro ao tentar tocar o áudio:", err));
-      }, { once: true });
+      window.onload = () => {
+        type();
+
+        document.addEventListener('click', () => {
+          const audio = document.getElementById("musicaFundo");
+          audio.muted = false;
+          audio.play().catch(err => console.log("Erro ao tentar tocar o áudio:", err));
+        }, { once: true });
       // Posiciona "Não" ao lado de "Sim" inicialmente
-      setTimeout(() => {
+        setTimeout(() => {
         naoButton.style.left = `${simButton.offsetLeft + simButton.offsetWidth + 10}px`;
         naoButton.style.top = `${simButton.offsetTop}px`;
-      }, 1000);
-    };
-  </script>
+        }, 1000);
+      };
+    </script>
+
 </body>
 </html>
