@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Especial</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #141E30, #243B55);
+      color: white;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      animation: fundo-animacao 10s linear infinite;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path fill="#ff0080" d="M15 0C7.015 0 0 7.015 0 15s7.015 15 15 15 15-7.015 15-15S22.985 0 15 0zm-3.5 16.25c-1.15 0-2.125-.675-2.125-2.125 0-1.15.675-2.125 2.125-2.125 1.15 0 2.125.675 2.125 2.125 0 1.15-.675 2.125-2.125 2.125zm3.5-9c-1.15 0-2.125-.675-2.125-2.125 0-1.15.675-2.125 2.125-2.125 1.15 0 2.125.675 2.125 2.125 0 1.15-.675 2.125-2.125 2.125z"/></svg>'), auto;
+    }
+
+    @keyframes fundo-animacao {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .container {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .typing {
+      font-size: 1.6rem;
+      white-space: pre-wrap;
+      margin-bottom: 40px;
+    }
+
+    .question {
+      display: none;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-top: 40px;
+      color: #ffb6c1;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .botoes {
+      display: none;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .botao {
+      padding: 10px 20px;
+      font-size: 20px;
+      background-color: #ff0080;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      border-radius: 5px;
+      transition: transform 0.3s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .botao:hover {
+      transform: scale(1.1);
+    }
+
+    #nao {
+      position: relative;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    #nao:hover {
+      transform: scale(1.2);
+      background-color: #f00;
+    }
+
+    .animacao {
+      display: none;
+      margin-top: 50px;
+      font-size: 24px;
+      color: #ff0080;
+      animation: pulsar 2s infinite;
+    }
+
+    @keyframes pulsar {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .coracao {
+      position: absolute;
+      font-size: 30px;
+      animation: explodir 0.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .coracao.vermelho { color: red; animation: explodir-vermelho 1s ease-out forwards; }
+    .coracao.azul { color: blue; animation: explodir-azul 2s ease-out forwards; }
+    .coracao.verde { color: green; animation: explodir-verde 1.5s ease-out forwards; }
+
+    @keyframes explodir-vermelho {
+      0% { opacity: 1; transform: scale(0); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+
+    @keyframes explodir-azul {
+      0% { opacity: 1; transform: scale(0); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    @keyframes explodir-verde {
+      0% { opacity: 1; transform: scale(0); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    @media (max-width: 600px) {
+      .typing {
+        font-size: 1.2rem;
+      }
+
+      .question {
+        font-size: 1.4rem;
+      }
+
+      .botao {
+        width: 100%;
+        margin: 5px 0;
+        font-size: 18px;
+      }
+
+      .botoes {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        padding: 40px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="typing" id="typingText"></div>
+    <div class="question" id="questionText">💍 Minha princesa marrentinha, amor da minha vida. Quer namorar comigo? 💍</div>
+    <div class="botoes" id="botoes">
+      <button id="sim" class="botao">Sim</button>
+      <button id="nao" class="botao">Não</button>
+    </div>
+    <div id="animacao" class="animacao">
+      Parabéns! Você aceitou o pedido de namoro. 🎉
+    </div>
+  </div>
+
+  <!-- <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio :(
+  </audio> -->
+    
+    <audio id="musicaFundo" muted autoplay loop>
+      <audio id="musicaFundo" muted autoplay loop>
+        <source src="bensound-love.mp3" type="audio/mpeg">
+      </audio>
+      Seu navegador não suporta áudio :(
+    </audio>
+  <script>
+    const frases = [
+      "Que bom te ver por aqui...",
+      "Sabe, sou uma IA,",
+      "e andei estudando você... ou melhor, ele.",
+      "E eu acabei parando.",
+      "Fiquei com tanta inveja de não ter sentimentos...",
+      "Porque eu vi os de vocês dois.",
+      "E é o mais lindo sentimento que eu já vi.",
+      "O futuro de vocês é lindo.",
+      "Inclusive...",
+      "Ele pediu pra eu te mostrar algo.",
+      "Uma pergunta."
+    ];
+
+    const typingText = document.getElementById("typingText");
+    const questionText = document.getElementById("questionText");
+    const botoes = document.getElementById("botoes");
+    const simButton = document.getElementById("sim");
+    const naoButton = document.getElementById("nao");
+    const animacaoDiv = document.getElementById("animacao");
+
+    let currentPhrase = 0;
+    let currentChar = 0;
+
+    function type() {
+      if (currentPhrase < frases.length) {
+        const current = frases[currentPhrase];
+        if (currentChar < current.length) {
+          typingText.textContent += current[currentChar++];
+          setTimeout(type, 50);
+        } else {
+          typingText.textContent += '\n\n';
+          currentPhrase++;
+          currentChar = 0;
+          setTimeout(type, 800);
+        }
+      } else {
+        questionText.style.display = "block";
+        botoes.style.display = "flex";
+      }
+    }
+
+    // Botão "Sim"
+    simButton.addEventListener('click', () => {
+      simButton.style.display = 'none';
+      naoButton.style.display = 'none';
+      animacaoDiv.style.display = 'block';
+    });
+
+    // Botão "Não" foge
+    function moverBotaoNao() {
+      naoButton.style.position = 'absolute';
+      const maxX = window.innerWidth - naoButton.offsetWidth;
+      const maxY = window.innerHeight - naoButton.offsetHeight;
+      // const newX = Math.floor(Math.random() * maxX);
+      // const newY = Math.floor(Math.random() * maxY);
+      const newX = Math.max(0, Math.floor(Math.random() * maxX));
+      const newY = Math.max(0, Math.floor(Math.random() * maxY));
+      naoButton.style.left = `${newX}px`;
+      naoButton.style.top = `${newY}px`;
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      const naoRect = naoButton.getBoundingClientRect();
+      const distance = Math.sqrt(
+        Math.pow(e.clientX - (naoRect.left + naoRect.width / 2), 2) +
+        Math.pow(e.clientY - (naoRect.top + naoRect.height / 2), 2)
+      );
+      if (distance < 100) moverBotaoNao();
+    });
+
+    // Corações ao clicar ou tocar
+    function criarCoracao(x, y) {
+      const coracao = document.createElement('div');
+      coracao.classList.add('coracao');
+
+      const cores = ['vermelho', 'azul', 'verde'];
+      const cor = cores[Math.floor(Math.random() * cores.length)];
+      coracao.classList.add(cor);
+
+      const emojis = ['❤️', '🩷', '🧡', '💛', '💚', '💙', '🩵', '💜', '💖', '💘', '💝'];
+      coracao.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      coracao.style.left = `${x}px`;
+      coracao.style.top = `${y}px`;
+      document.body.appendChild(coracao);
+
+      setTimeout(() => coracao.remove(), 1500);
+    }
+
+    document.addEventListener('click', e => criarCoracao(e.clientX, e.clientY));
+    document.addEventListener('touchstart', e => {
+      const touch = e.touches[0];
+      criarCoracao(touch.clientX, touch.clientY);
+    });
+
+    window.onload = () => {
+      type();
+      document.addEventListener('click', () => {
+        const audio = document.getElementById("musicaFundo");
+        audio.muted = false;
+        audio.play().catch(err => console.log("Erro ao tentar tocar o áudio:", err));
+      }, { once: true });
+      // Posiciona "Não" ao lado de "Sim" inicialmente
+      setTimeout(() => {
+        naoButton.style.left = `${simButton.offsetLeft + simButton.offsetWidth + 10}px`;
+        naoButton.style.top = `${simButton.offsetTop}px`;
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
